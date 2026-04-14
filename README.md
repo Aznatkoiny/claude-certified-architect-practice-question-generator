@@ -41,7 +41,6 @@ process and the tooling, not redistribute third-party prep content.
 | [`eval-pipeline/`](./eval-pipeline) | Prompt, rubric, generator, eval runner, reports, and canonical bank |
 | [`scrape_accp.py`](./scrape_accp.py) | Builds a local `accp-study-guide/` corpus from public docs |
 | [`pyproject.toml`](./pyproject.toml) | Python dependency definition for the scraper and eval pipeline |
-| [`GITHUB_SHIPPING_PLAN.md`](./GITHUB_SHIPPING_PLAN.md) | Public-release cleanup policy and artifact boundary |
 
 ## Current Public Artifacts
 
