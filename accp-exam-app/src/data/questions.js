@@ -1,20 +1,5 @@
 import bank from './accp_bank_full_sonnet46.json';
-
-const DOMAIN_NAME_MAP = {
-  "Domain 1: Agentic Architecture & Orchestration": "Agentic Architecture & Orchestration",
-  "Domain 2: Tool Design & MCP Integration": "Tool Design & MCP Integration",
-  "Domain 3: Claude Code Configuration & Workflows": "Claude Code Configuration & Workflows",
-  "Domain 4: Prompt Engineering & Structured Output": "Prompt Engineering & Structured Output",
-  "Domain 5: Context Management & Reliability": "Context Management & Reliability",
-};
-
-export const DOMAINS = {
-  "Agentic Architecture & Orchestration": { weight: 27, color: "#6366f1" },
-  "Tool Design & MCP Integration": { weight: 18, color: "#8b5cf6" },
-  "Claude Code Configuration & Workflows": { weight: 20, color: "#0ea5e9" },
-  "Prompt Engineering & Structured Output": { weight: 20, color: "#f59e0b" },
-  "Context Management & Reliability": { weight: 15, color: "#10b981" },
-};
+import { DOMAIN_NAME_MAP, DOMAINS } from './questionBankMetadata';
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -60,11 +45,5 @@ export const QUESTIONS = bank.questions.map((question, index) => ({
   scenario: question.scenario,
   sourceReference: question.source_reference,
   sourceFiles: question.source_files,
+  domainColor: DOMAINS[normalizeDomain(question.domain)]?.color,
 }));
-
-export const QUESTION_BANK_METADATA = {
-  generatedAt: bank.generated_at,
-  generatorModel: bank.generator_model,
-  promptPath: bank.prompt_path,
-  questionCount: bank.accepted_question_count,
-};
